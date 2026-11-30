@@ -1,0 +1,29 @@
+field,requirement,definition,type,validation
+listing_id,Required,"Unique local observation ID; follow-ups receive new IDs, even for the same marketplace listing",text,Nonempty; unique per observation; preserved on edits
+opportunity_id,Optional,Group several listings representing the same product concept,text,Free text; stable across related listings
+product_name,Required,Product title supported by source; preserve uncertainty in collector_notes; no unsupported efficacy claims,text,Nonempty; UTF-8; no spreadsheet formula/control prefixes
+category,Required,Inner Life lane,enum,wellness | beauty | high-tech
+subcategory,Optional,"Narrow category, e.g. aroma diffuser",text,Nonempty if present
+platform,Required,Marketplace where the observation was made,enum,shopee | lazada | tiktok_shop
+market,Required,Marketplace country,enum,PH
+listing_url,Required,Exact original HTTPS listing source; tracking URL preserved in storage; canonical identity used only for duplicate checks,URL,HTTPS host required; no credentials/controls/whitespace; immutable on CLI edits
+observed_at,Required,Original timezone-aware observation time; CLI records Asia/Manila (+08:00),ISO 8601,ISO 8601 with timezone; at most 5 minutes future tolerance; immutable on edits
+price_php,Optional,Displayed PHP price for the documented variant; do not average ranges or infer selected variant,decimal,Finite decimal >=0; blank unknown; zero only if actually displayed
+currency,Required,Currency of recorded price,enum,PHP
+sales_indicator,Optional,Exact displayed badge wording; not confirmed orders or measured conversion,text,Optional; blank triggers demand-evidence warning; never parsed into estimated orders
+sales_period,Optional,"Period for indicator, only if source states it",text,Blank if unclear
+rating,Optional,Displayed product rating only; do not substitute seller rating,decimal,Finite decimal 0-5; blank unknown
+review_count,Optional,Displayed count of reviews; do not treat ratings count as sales,integer,Nonnegative integer digits; no decimals/exponents; blank unknown
+review_themes,Optional,Observed themes; no personal identifiers,text,No personally identifying review text
+seller_count,Optional,Scoped count of comparable sellers using documented geography/query/variant/date and counting method,integer,Nonnegative integer digits; blank unknown; zero is not evidence of low competition without reviewed scope/method
+competition_notes,Optional,Comparable competitors and differentiation,text,Separate interpretation from observation
+video_demo_url,Optional,Permitted source URL for product short-video sample,URL,https:// if populated
+channel_candidate,Optional,Potential best channel for testing,enum,short_video | livestream | search | unknown
+seven_day_trend_pct,Optional,Recorded trend claim only; screening recomputes from reviewed equal-window order counts exactly seven days apart,decimal,Finite signed decimal; blank unknown; populated value warns until comparable endpoint dossier reviewed; zero baseline cannot yield percent change
+conversion_rate_pct,Optional,Authorized measured converted visitors / eligible unique visitors *100; never derive from badges or reviews,decimal,Finite 0-100; source required; source alone still requires human review of denominator and attribution
+conversion_source,Optional,Authorized analytics HTTPS source or attributable first-party experiment ID; describe window/denominator in notes and screening dossier,text,Required when conversion_rate_pct populated; authorization and measurement must be human verified
+evidence_status,Required,observed: collector has directly captured visible evidence; needs_verification: incomplete/unverified or retained uncertain data; unavailable: source/metrics unavailable,enum,observed | needs_verification | unavailable; observed without metrics warns; unavailable with metrics errors; limitation notes expected; never automatically certifies screening gates
+collection_method,Required,How data was lawfully obtained,enum,manual_public | authorized_export | authorized_api
+collector_notes,Optional,Evidence source caveats; explain unavailable/not-displayed/blocked/not-collected fields without secrets or personal data,text,Free text; no formulas/control characters; record why fields remain blank
+updated_at,Optional extension; CLI managed,Last local edit time; not a fresh marketplace observation,ISO 8601,Timezone required if present; >= observed_at; no future beyond 5 minutes; blank for legacy/unmodified entries
+missing_information,Optional extension; CLI managed,Semicolon-separated names of blank metric fields; recomputed on save; reasons belong in collector_notes,text,Never fills metrics; stale list warns; optional on original 26-column CSV

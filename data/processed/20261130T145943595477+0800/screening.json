@@ -1,0 +1,53 @@
+{
+  "LISTING-cb159a8a236a": {
+    "gates": {
+      "demand": {
+        "state": "UNKNOWN",
+        "reason": "no human-verified evidence dossier",
+        "value": null
+      },
+      "trend": {
+        "state": "UNKNOWN",
+        "reason": "no human-verified evidence dossier",
+        "value": null
+      },
+      "conversion": {
+        "state": "UNKNOWN",
+        "reason": "no human-verified evidence dossier",
+        "value": null
+      },
+      "competition": {
+        "state": "UNKNOWN",
+        "reason": "no human-verified evidence dossier",
+        "value": null
+      }
+    },
+    "channel_fit": {
+      "short_video": {
+        "state": "UNKNOWN",
+        "score": null,
+        "reason": "human assessment and per-criterion rationale required"
+      },
+      "livestream": {
+        "state": "UNKNOWN",
+        "score": null,
+        "reason": "human assessment and per-criterion rationale required"
+      },
+      "search": {
+        "state": "UNKNOWN",
+        "score": null,
+        "reason": "human assessment and per-criterion rationale required"
+      }
+    },
+    "decision": "requires_further_research",
+    "red_lines": "pending human review",
+    "policy_status": "Proposed screening thresholds and equal weights; company approval not assumed.",
+    "product_name": "Perf & Co. Reed Diffuser 50ml / 150ml",
+    "source_listing_ids": [
+      "OBS-b8d7c4fd45e7"
+    ],
+    "categories": [
+      "wellness"
+    ]
+  }
+}

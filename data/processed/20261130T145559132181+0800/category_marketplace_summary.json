@@ -1,0 +1,24 @@
+[
+  {
+    "category": "wellness",
+    "platform": "shopee",
+    "observation_count": 1,
+    "unique_listing_count": 1,
+    "observed_status_count": 0,
+    "price_php_count": 0,
+    "price_php_min": null,
+    "price_php_median": null,
+    "price_php_mean": null,
+    "price_php_max": null,
+    "rating_count": 0,
+    "rating_min": null,
+    "rating_median": null,
+    "rating_mean": null,
+    "rating_max": null,
+    "review_count_count": 0,
+    "review_count_min": null,
+    "review_count_median": null,
+    "review_count_mean": null,
+    "review_count_max": null
+  }
+]

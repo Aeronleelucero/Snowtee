@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-11-30T14:59:43.595619+08:00",
+  "input": "/home/aeronlee/repos/Work/SNOWTEE/snowtee-inner-life-day1/data/raw/market_observations.csv",
+  "input_sha256": "ab7ad1ecdf1524bd011a4ef24eb71b8e9f8397dc73f5ad11f4cf37b35a699faa",
+  "evidence_sha256": null,
+  "runtime": {
+    "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+    "pandas": "3.1.1"
+  },
+  "code_sha256": {
+    "scripts/process_observations.py": "eae4d2c24b4cb4662ef846e695ec380c3086454207c69cde216a462439f2f1c4",
+    "scripts/observation_common.py": "6d40287078c1e4e849b3445a3f2d12f0e9ade3d2fe43a693ce6450d41a8ac66d",
+    "scripts/screen_opportunities.py": "9cd6e12f836d6040a56fa4807b0e618bd4a6aa68bcd9db538f1a66aa03858fb2",
+    "research/opportunity-cards/TEMPLATE.md": "4f5a531d9c83a54baf1dab6e382c3f1eeab532a06b729442b77d0ff2f1f216ad"
+  },
+  "normalization": "Trim surrounding whitespace; lowercase enums; uppercase PH/PHP. No imputation, sales-badge parsing, extrapolation or inferred conversion.",
+  "statistics_scope": "Valid rows marked observed; descriptive captured values only. Observations may repeat listings; no market-wide estimates or verified demand implied.",
+  "errors": [],
+  "warnings": [
+    "row 2: evidence_status=needs_verification: metrics are not verified for screening",
+    "row 2: missing marketplace evidence: price_php, rating, review_count, sales_indicator, seven_day_trend_pct, conversion_rate_pct, seller_count",
+    "row 2: demand evidence missing; absence of sales information is not a rejection",
+    "row 2: conversion unknown: no authorized measured conversion",
+    "row 2: seven-day trend unknown: comparable time-series evidence required",
+    "row 2: competition unknown: no scoped seller count"
+  ],
+  "input_rows": 1,
+  "cleaned_rows": 1,
+  "quarantined_rows": 0,
+  "unique_listings": 1,
+  "missing_evidence": {
+    "OBS-b8d7c4fd45e7": [
+      "price_php",
+      "rating",
+      "review_count",
+      "sales_indicator",
+      "seven_day_trend_pct",
+      "conversion_rate_pct",
+      "seller_count"
+    ]
+  },
+  "duplicate_listing_groups": [],
+  "opportunities": {
+    "LISTING-cb159a8a236a": {
+      "gates": {
+        "demand": {
+          "state": "UNKNOWN",
+          "reason": "no human-verified evidence dossier",
+          "value": null
+        },
+        "trend": {
+          "state": "UNKNOWN",
+          "reason": "no human-verified evidence dossier",
+          "value": null
+        },
+        "conversion": {
+          "state": "UNKNOWN",
+          "reason": "no human-verified evidence dossier",
+          "value": null
+        },
+        "competition": {
+          "state": "UNKNOWN",
+          "reason": "no human-verified evidence dossier",
+          "value": null
+        }
+      },
+      "channel_fit": {
+        "short_video": {
+          "state": "UNKNOWN",
+          "score": null,
+          "reason": "human assessment and per-criterion rationale required"
+        },
+        "livestream": {
+          "state": "UNKNOWN",
+          "score": null,
+          "reason": "human assessment and per-criterion rationale required"
+        },
+        "search": {
+          "state": "UNKNOWN",
+          "score": null,
+          "reason": "human assessment and per-criterion rationale required"
+        }
+      },
+      "decision": "requires_further_research",
+      "red_lines": "pending human review",
+      "policy_status": "Proposed screening thresholds and equal weights; company approval not assumed.",
+      "product_name": "Perf & Co. Reed Diffuser 50ml / 150ml",
+      "source_listing_ids": [
+        "OBS-b8d7c4fd45e7"
+      ],
+      "categories": [
+        "wellness"
+      ]
+    }
+  }
+}

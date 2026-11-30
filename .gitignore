@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!/.env.example
+.DS_Store
+data/private/
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local environment variables
+.env
